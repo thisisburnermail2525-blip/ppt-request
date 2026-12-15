@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download PPT Request</title>
+<style>
+  :root { --bg:#fff; --fg:#1f2329; --mut:#646a73; --line:#dee0e3; --acc:#3370ff; --ok:#1a7f37; --warn:#b26b00; --err:#c62828; --soft:#f5f6f7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1c1f; --fg:#ebeef2; --mut:#9aa1ab; --line:#33363b; --soft:#26282c; --acc:#5b8cff; --ok:#5fcf80; --warn:#f2b441; --err:#ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { font-size:16px; margin:0 0 12px; }
+  .status { padding:10px 12px; border-radius:8px; background:var(--soft); border-left:3px solid var(--line); margin-bottom:12px; }
+  .status.ok { border-color:var(--ok); } .status.warn { border-color:var(--warn); } .status.err { border-color:var(--err); }
+  .miss { color:var(--warn); }
+  button { width:100%; padding:10px; border:0; border-radius:8px; background:var(--acc); color:#fff; font-size:15px; cursor:pointer; }
+  button.alt { background:var(--soft); color:var(--fg); border:1px solid var(--line); }
+  button:disabled { opacity:.4; cursor:default; }
+  details { margin-top:14px; border-top:1px solid var(--line); padding-top:8px; }
+  summary { cursor:pointer; color:var(--mut); }
+  .maprow { display:grid; grid-template-columns: 1fr 1fr; gap:8px; align-items:center; margin:6px 0; }
+  select, input[type=file] { width:100%; padding:5px; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; }
+  .tplrow { margin:8px 0; } .tplrow small { color:var(--mut); }
+  #diag_body table { width:100%; border-collapse:collapse; font-size:12px; } #diag_body td { border-bottom:1px solid var(--line); padding:3px 4px; vertical-align:top; word-break:break-word; } #diag_body .e { color:var(--warn); }
+  .kind { margin:0 0 12px; }
+</style>
+</head>
+<body>
+<h1>Download PPT dari record</h1>
+<div id="status" class="status">Memuat...</div>
+<div class="kind"><select id="kindbox" aria-label="Jenis request">
+  <option value="">Jenis: ikut kolom Kategori</option>
+  <option value="wallcabinet">New Request: Wallcabinet</option>
+  <option value="billboard">New Request: Billboard / Shopsign / Neonbox</option>
+  <option value="maintenance">Maintenance</option>
+</select></div>
+<button id="pick" class="alt">Pilih record</button>
+<button id="dl" disabled style="margin-top:8px">Download PPT</button>
+
+<details><summary>Template PPT (upload sekali, tersimpan di browser ini)</summary>
+  <div class="tplrow"><div>New Request (wallcabinet, billboard, shopsign, neonbox) <small id="t_new_s"></small></div><input id="t_new" type="file" accept=".pptx"></div>
+  <div class="tplrow"><div>Maintenance <small id="t_mnt_s"></small></div><input id="t_mnt" type="file" accept=".pptx"></div>
+</details>
+<details id="diag"><summary>Data yang kebaca dari record ini</summary><div id="diag_body"></div></details>
+<details><summary>Pemetaan kolom Base ke isi PPT</summary><div id="mapping"></div></details>
+<script src="app6.js"></script>
+</body>
+</html>
