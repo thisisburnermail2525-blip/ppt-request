@@ -14,6 +14,7 @@
   .status.ok { border-color:var(--ok); } .status.warn { border-color:var(--warn); } .status.err { border-color:var(--err); }
   .miss { color:var(--warn); }
   button { width:100%; padding:10px; border:0; border-radius:8px; background:var(--acc); color:#fff; font-size:15px; cursor:pointer; }
+  button.alt { background:var(--soft); color:var(--fg); border:1px solid var(--line); }
   button:disabled { opacity:.4; cursor:default; }
   details { margin-top:14px; border-top:1px solid var(--line); padding-top:8px; }
   summary { cursor:pointer; color:var(--mut); }
@@ -32,7 +33,8 @@
   <option value="billboard">New Request: Billboard / Shopsign / Neonbox</option>
   <option value="maintenance">Maintenance</option>
 </select></div>
-<button id="dl" disabled>Download PPT</button>
+<button id="pick" class="alt">Pilih record</button>
+<button id="dl" disabled style="margin-top:8px">Download PPT</button>
 
 <details><summary>Template PPT (upload sekali, tersimpan di browser ini)</summary>
   <div class="tplrow"><div>New Request (wallcabinet, billboard, shopsign, neonbox) <small id="t_new_s"></small></div><input id="t_new" type="file" accept=".pptx"></div>
