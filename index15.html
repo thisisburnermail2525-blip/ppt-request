@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT Template Downloader by Irma</title>
+<style>
+  :root {
+    --bg:#fff8fb; --card:#ffffff; --fg:#3d3550; --mut:#8a8199; --line:#efe3f3;
+    --pink:#ffc8dd; --pink-d:#f78fb3; --lav:#d9ccff; --lav-d:#9b87e0; --mint:#c9f2e3; --mint-d:#3f9d7c; --peach:#ffe0c2; --peach-d:#d98a3d; --sky:#cfe8ff;
+    --ok:#3f9d7c; --warn:#c9822b; --err:#d4577a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#241f2e; --card:#2e2839; --fg:#f2ecfb; --mut:#b3a9c4; --line:#40374f;
+      --pink:#5c3a4c; --pink-d:#ffb3cf; --lav:#463d66; --lav-d:#cbbcff; --mint:#2f4d43; --mint-d:#8fe0c2; --peach:#5a4332; --peach-d:#ffcb99; --sky:#33465c;
+      --ok:#8fe0c2; --warn:#ffcb99; --err:#ff9fba; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:14px; background:var(--bg); color:var(--fg); font:14px/1.5 "Nunito","Segoe UI",system-ui,-apple-system,sans-serif; }
+  .hero { background:linear-gradient(135deg,var(--pink),var(--lav) 55%,var(--sky)); border-radius:20px; padding:16px 16px 14px; margin-bottom:12px; position:relative; overflow:hidden; }
+  .hero:after { content:"✿"; position:absolute; right:12px; top:2px; font-size:44px; opacity:.35; }
+  .hero h1 { margin:0; font-size:17px; line-height:1.25; color:#3d3550; }
+  .hero .by { display:inline-block; margin-top:6px; padding:2px 10px; border-radius:999px; background:rgba(255,255,255,.7); color:#6a4f9c; font-size:12px; font-weight:700; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:12px; margin-bottom:12px; }
+  .status { border-left:6px solid var(--lav-d); background:var(--card); }
+  .status.ok { border-left-color:var(--mint-d); } .status.warn { border-left-color:var(--peach-d); } .status.err { border-left-color:var(--err); }
+  .status small { color:var(--mut); }
+  .miss { color:var(--warn); font-weight:600; }
+  .btns { display:grid; gap:8px; margin-bottom:12px; }
+  button { width:100%; padding:11px; border:0; border-radius:14px; font:inherit; font-weight:800; font-size:15px; cursor:pointer; transition:transform .08s ease; }
+  button:active:not(:disabled) { transform:scale(.98); }
+  button.alt { background:var(--lav); color:#4a3a7a; }
+  @media (prefers-color-scheme: dark) { button.alt { color:#efe9ff; } }
+  #dl { background:linear-gradient(135deg,var(--pink-d),#ffb88c); color:#fff; box-shadow:0 4px 0 rgba(247,143,179,.35); }
+  button:disabled { opacity:.45; cursor:default; box-shadow:none; }
+  select, input[type=file] { width:100%; padding:7px 8px; background:var(--bg); color:var(--fg); border:2px solid var(--line); border-radius:10px; font:inherit; }
+  .kind { margin-bottom:10px; }
+  details { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:10px 12px; margin-bottom:10px; }
+  details[open] { border-color:var(--lav); }
+  summary { cursor:pointer; font-weight:800; color:var(--lav-d); }
+  .chip { display:inline-block; font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--mint); color:var(--mint-d); margin-left:6px; }
+  .maprow { display:grid; grid-template-columns: 1fr 1fr; gap:8px; align-items:center; margin:7px 0; font-size:13px; }
+  .tplrow { margin:10px 0; } .tplrow small { color:var(--mut); }
+  #diag_body table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  #diag_body td { border-bottom:1px dashed var(--line); padding:4px 4px; vertical-align:top; word-break:break-word; }
+  #diag_body .e { color:var(--warn); }
+  .foot { text-align:center; color:var(--mut); font-size:12px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🎀 PPT Template Downloader</h1>
+  <span class="by">by Irma ♡</span>
+</div>
+
+<div id="status" class="card status">Memuat...</div>
+
+<div class="kind"><select id="kindbox" aria-label="Jenis request">
+  <option value="">Jenis: ikut kolom Tipe Request</option>
+  <option value="wallcabinet">New Request: Wallcabinet</option>
+  <option value="billboard">New Request: Billboard / Shopsign / Neonbox</option>
+  <option value="maintenance">Maintenance</option>
+</select></div>
+
+<div class="btns">
+  <button id="pick" class="alt">🔍 Pilih record</button>
+  <button id="dl" disabled>💖 Download PPT</button>
+  <button id="dlpr" class="alt" disabled>📦 Download Purchase Request (Excel)</button>
+</div>
+
+<details><summary>🎨 Template</summary>
+  <div class="tplrow"><div>New Request <small id="t_new_s"></small></div><input id="t_new" type="file" accept=".pptx"></div>
+  <div class="tplrow"><div>Maintenance <small id="t_mnt_s"></small></div><input id="t_mnt" type="file" accept=".pptx"></div>
+  <div class="tplrow"><div>Purchase Request (Excel) <small id="t_pr_s"></small></div><input id="t_pr" type="file" accept=".xlsx"></div>
+  <small style="color:var(--mut)">Upload sekali, tersimpan di browser ini.</small>
+</details>
+<details id="diag"><summary>🧁 Data yang kebaca dari record ini</summary><div id="diag_body"></div></details>
+<details><summary>🧩 Pemetaan kolom</summary><div id="mapping"></div></details>
+
+<div class="foot">made with ♡ for Irma</div>
+<script src="app15.js"></script>
+</body>
+</html>
